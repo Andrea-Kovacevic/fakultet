@@ -4,4 +4,5 @@
   </Folder>
   <Project Path="ConsoleClient/ConsoleClient.csproj" />
   <Project Path="Core/Core.csproj" />
+  <Project Path="WpfClient/WpfClient.csproj" Id="82e78ffa-8e67-41f2-b10d-20c2d19b051c" />
 </Solution>
