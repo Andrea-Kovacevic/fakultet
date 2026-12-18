@@ -1,20 +1,35 @@
-﻿namespace Core.Observer;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Core.Observer;
 
 public class Subject
 {
-    private readonly List<IObserver> _observers = new();
+    private List<IObserver> _observers;
+
+    public Subject()
+    {
+        _observers = new List<IObserver>();
+    }
 
     public void Subscribe(IObserver observer)
     {
-        if (!_observers.Contains(observer)) _observers.Add(observer);
+        _observers.Add(observer);
     }
 
-    public void Unsubscribe(IObserver observer) => _observers.Remove(observer);
+    public void Unsubscribe(IObserver observer)
+    {
+        _observers.Remove(observer);
+    }
 
     public void NotifyObservers()
     {
-        // kopija liste - posmatrac sme da se odjavi u toku obavestavanja
-        foreach (var observer in _observers.ToList())
+        foreach (var observer in _observers)
+        {
             observer.Update();
+        }
+
     }
+
 }
