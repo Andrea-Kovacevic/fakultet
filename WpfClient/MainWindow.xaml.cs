@@ -26,4 +26,13 @@ public partial class MainWindow : Window
         _izdavacController = izdavacController;
         _appController = appController;
     }
+
+    private static void Warn(Window owner, string message) =>
+    MessageBox.Show(owner, message, "Sajam knjiga", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+    private static void Error(Window owner, string message) =>
+        MessageBox.Show(owner, message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+
+    private static bool Confirm(Window owner, string message, string title) =>
+        MessageBox.Show(owner, message, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 }

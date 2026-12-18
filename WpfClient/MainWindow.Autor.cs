@@ -36,7 +36,6 @@ public partial class MainWindow
         if (SelectedAutor == null) { Warn(this, "Izaberite autora u tabeli."); return; }
         if (!Confirm(this, "Da li ste sigurni da želite da obrišete autora?", "Brisanje autora")) return;
 
-        // referencijalne zavisnosti resava kontroler (autor jedini autor knjige -> zabranjeno; sef izdavaca -> uklanja se)
         if (!_autorController.Delete(SelectedAutor.BrojLicneKarte, out string message))
             Error(this, message);
         else if (message.Length > 0)
