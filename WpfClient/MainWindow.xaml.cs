@@ -1,24 +1,29 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
+using Core.Controller;
 
-namespace WpfClient
+namespace WpfClient;
+
+public partial class MainWindow : Window
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    private readonly PosetilacController _posetilacController;
+    private readonly AutorController _autorController;
+    private readonly KnjigaController _knjigaController;
+    private readonly IzdavacController _izdavacController;
+    private readonly AppController _appController;
+
+    public MainWindow(
+        PosetilacController posetilacController,
+        AutorController autorController,
+        KnjigaController knjigaController,
+        IzdavacController izdavacController,
+        AppController appController)
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        _posetilacController = posetilacController;
+        _autorController = autorController;
+        _knjigaController = knjigaController;
+        _izdavacController = izdavacController;
+        _appController = appController;
     }
 }
