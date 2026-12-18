@@ -48,7 +48,7 @@ public class PosetilacView
 
     private void Add()
     {
-        string broj = ConsoleInput.ReadString("Broj clanske karte (npr. SK-1-2023)");
+        string broj = ConsoleInput.ReadString("Broj clanske karte (npr. CK-1-2023)");
         if (_controller.GetById(broj) != null)
         {
             Console.WriteLine("Posetilac sa tim brojem clanske karte vec postoji.");
