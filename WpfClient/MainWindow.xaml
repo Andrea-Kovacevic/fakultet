@@ -20,7 +20,20 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Header="Knjige"/>
+            <TabItem Header="Knjige">
+                <DataGrid x:Name="KnjigeGrid" ItemsSource="{Binding Knjige}"
+              SelectedItem="{Binding SelectedKnjiga, Mode=TwoWay}"
+              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+              CanUserAddRows="False" CanUserDeleteRows="False" AlternatingRowBackground="#F0F0F0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv, Mode=OneWay}" Width="2*"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, Mode=OneWay, StringFormat={}{0:0.##}}" Width="*"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr, Mode=OneWay}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>
