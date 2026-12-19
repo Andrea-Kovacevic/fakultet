@@ -4,6 +4,19 @@
         xmlns:cmd="clr-namespace:WpfClient.Commands"
         Title="Sajam knjiga" MinWidth="750" MinHeight="450"
         WindowStartupLocation="CenterScreen">
+
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.New" Executed="New_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Close" Executed="Close_Executed"/>
+        <CommandBinding Command="{x:Static cmd:AppCommands.Edit}" Executed="Edit_Executed"/>
+        <CommandBinding Command="{x:Static cmd:AppCommands.Delete}" Executed="Delete_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="About_Executed"/>
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding Key="Q" Modifiers="Ctrl" Command="ApplicationCommands.Close"/>
+    </Window.InputBindings>
     <!-- MENU BAR -->
         <DockPanel>
         <Menu DockPanel.Dock="Top">
