@@ -1,6 +1,7 @@
 ﻿<Window x:Class="WpfClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cmd="clr-namespace:WpfClient.Commands"
         Title="Sajam knjiga" MinWidth="750" MinHeight="450"
         WindowStartupLocation="CenterScreen">
     <!-- MENU BAR -->
@@ -53,6 +54,19 @@
                 </MenuItem>
             </MenuItem>
         </Menu>
+
+        <ToolBar DockPanel.Dock="Top">
+            <Button Command="ApplicationCommands.New" ToolTip="Dodaj novi entitet (Ctrl+N)">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE710;"/>
+            </Button>
+            <Button Command="{x:Static cmd:AppCommands.Edit}" ToolTip="Izmeni označeni entitet (Ctrl+E)">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;"/>
+            </Button>
+            <Button Command="{x:Static cmd:AppCommands.Delete}" ToolTip="Obriši označeni entitet (Del)">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;"/>
+            </Button>
+        </ToolBar>
+
         <!-- STATUS BAR -->
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem>
