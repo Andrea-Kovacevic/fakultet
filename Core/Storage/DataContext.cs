@@ -1,6 +1,7 @@
 ﻿using Core.Models;
-using Core.Storage;
+using Core.Observer;
 using Core.Serialization;
+using Core.Storage;
 
 namespace Core.Storage;
 
@@ -11,6 +12,12 @@ public class DataContext
     public List<Knjiga> Knjige { get; private set; } = new();
     public List<Kupovina> Kupovine { get; private set; } = new();
     public List<Izdavac> Izdavaci { get; private set; } = new();
+
+    public Subject PosetiociSubject { get; } = new();
+    public Subject AutoriSubject { get; } = new();
+    public Subject KnjigeSubject { get; } = new();
+    public Subject KupovineSubject { get; } = new();
+    public Subject IzdavaciSubject { get; } = new();
 
     private readonly CsvStorage<Posetilac> _posetiociFile = new("posetioci.csv");
     private readonly CsvStorage<Autor> _autoriFile = new("autori.csv");

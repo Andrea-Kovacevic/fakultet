@@ -8,6 +8,9 @@ public class PosetilacController
     private readonly DataContext _ctx;
     public PosetilacController(DataContext ctx) => _ctx = ctx;
 
+    public void Subscribe(Core.Observer.IObserver observer) => _ctx.PosetiociSubject.Subscribe(observer);
+    public void Unsubscribe(Core.Observer.IObserver observer) => _ctx.PosetiociSubject.Unsubscribe(observer);
+
     public List<Posetilac> GetAll() => _ctx.Posetioci;
 
     public Posetilac? GetById(string broj) =>

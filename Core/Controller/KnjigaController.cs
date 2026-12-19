@@ -11,7 +11,10 @@ public partial class KnjigaController
 private readonly DataContext _ctx;
 public KnjigaController(DataContext ctx) => _ctx = ctx;
 
-public List<Knjiga> GetAll() => _ctx.Knjige;
+    public void Subscribe(Core.Observer.IObserver observer) => _ctx.KnjigeSubject.Subscribe(observer);
+    public void Unsubscribe(Core.Observer.IObserver observer) => _ctx.KnjigeSubject.Unsubscribe(observer);
+
+    public List<Knjiga> GetAll() => _ctx.Knjige;
 
 public Knjiga? GetById(string isbn) =>
     _ctx.Knjige.FirstOrDefault(k => k.Isbn == isbn);
