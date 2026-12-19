@@ -27,5 +27,7 @@ public partial class MainWindow
                      "Brisanje knjige")) return;
         if (!_knjigaController.Delete(SelectedKnjiga.Isbn))
             Error(this, "Brisanje knjige nije uspelo.");
+
+        RefreshKnjige();
     }
 }

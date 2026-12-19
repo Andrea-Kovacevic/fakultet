@@ -20,8 +20,11 @@ public partial class MainWindow
             Autori.Add(new AutorDTO(a));
     }
 
-    private void AddAutor() =>
+    private void AddAutor()
+    {
         new AutorWindow(_autorController) { Owner = this }.ShowDialog();
+        RefreshAutori();
+    }
 
     private void EditAutor()
     {
@@ -29,6 +32,7 @@ public partial class MainWindow
         var model = _autorController.GetById(SelectedAutor.BrojLicneKarte);
         if (model == null) return;
         new AutorWindow(_autorController, new AutorDTO(model)) { Owner = this }.ShowDialog();
+        RefreshAutori();
     }
 
     private void DeleteAutor()
@@ -40,5 +44,7 @@ public partial class MainWindow
             Error(this, message);
         else if (message.Length > 0)
             MessageBox.Show(this, message, "Brisanje autora", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        RefreshAutori();
     }
 }

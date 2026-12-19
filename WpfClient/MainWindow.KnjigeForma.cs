@@ -6,8 +6,11 @@ namespace WpfClient;
 
 public partial class MainWindow
 {
-    private void AddKnjiga() =>
+    private void AddKnjiga()
+    {
         new KnjigaWindow(_knjigaController, _autorController, _izdavacController) { Owner = this }.ShowDialog();
+        RefreshKnjige();
+    }
 
     private void EditKnjiga()
     {
@@ -15,5 +18,7 @@ public partial class MainWindow
         var model = _knjigaController.GetById(SelectedKnjiga.Isbn);
         if (model == null) return;
         new KnjigaWindow(_knjigaController, _autorController, _izdavacController, new KnjigaDTO(model)) { Owner = this }.ShowDialog();
+
+        RefreshKnjige();
     }
 }
