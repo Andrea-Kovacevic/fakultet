@@ -29,6 +29,8 @@ public partial class MainWindow : Window
         DataContext = this;
         RefreshAutori();
         RefreshKnjige();
+
+        InitStatusBar();
     }
 
     private static void Warn(Window owner, string message) =>
