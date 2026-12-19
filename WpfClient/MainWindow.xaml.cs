@@ -25,6 +25,10 @@ public partial class MainWindow : Window
         _knjigaController = knjigaController;
         _izdavacController = izdavacController;
         _appController = appController;
+
+        DataContext = this;
+        RefreshAutori();
+        RefreshKnjige();
     }
 
     private static void Warn(Window owner, string message) =>

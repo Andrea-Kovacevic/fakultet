@@ -6,7 +6,20 @@
     <DockPanel>
         <TabControl x:Name="MainTabs" Margin="5">
             <TabItem Header="Posetioci"/>
-            <TabItem Header="Autori"/>
+            <TabItem Header="Autori">
+                <DataGrid x:Name="AutoriGrid" ItemsSource="{Binding Autori}"
+              SelectedItem="{Binding SelectedAutor, Mode=TwoWay}"
+              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+              CanUserAddRows="False" CanUserDeleteRows="False" AlternatingRowBackground="#F0F0F0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, Mode=OneWay, StringFormat=dd.MM.yyyy}" Width="*"/>
+                        <DataGridTextColumn Header="E-mail" Binding="{Binding Email, Mode=OneWay}" Width="1.5*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
             <TabItem Header="Knjige"/>
         </TabControl>
     </DockPanel>
