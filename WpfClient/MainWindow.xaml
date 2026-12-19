@@ -64,7 +64,21 @@
         </StatusBar>
 
         <TabControl x:Name="MainTabs" Margin="5">
-            <TabItem Header="Posetioci"/>
+            <TabItem Header="Posetioci">
+                <DataGrid x:Name="PosetiociGrid" ItemsSource="{Binding Posetioci}"
+              SelectedItem="{Binding SelectedPosetilac, Mode=TwoWay}"
+              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+              CanUserAddRows="False" CanUserDeleteRows="False" AlternatingRowBackground="#F0F0F0"
+              MouseDoubleClick="Grid_MouseDoubleClick">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte, Mode=OneWay}" Width="1.2*"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaPrikaz, Mode=OneWay}" Width="2*"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status, Mode=OneWay}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
             <TabItem Header="Autori">
                 <DataGrid x:Name="AutoriGrid" ItemsSource="{Binding Autori}"
               SelectedItem="{Binding SelectedAutor, Mode=TwoWay}"

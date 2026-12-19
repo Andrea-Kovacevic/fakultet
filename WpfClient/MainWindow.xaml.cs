@@ -1,5 +1,7 @@
-﻿using System.Windows;
-using Core.Controller;
+﻿using Core.Controller;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace WpfClient;
 
@@ -10,6 +12,8 @@ public partial class MainWindow : Window
     private readonly KnjigaController _knjigaController;
     private readonly IzdavacController _izdavacController;
     private readonly AppController _appController;
+
+    private const int PosetiociTab = 0, AutoriTab = 1, KnjigeTab = 2;
 
     public MainWindow(
         PosetilacController posetilacController,
@@ -31,6 +35,23 @@ public partial class MainWindow : Window
         RefreshKnjige();
 
         InitStatusBar();
+    }
+
+    private void EditSelected()
+    {
+        switch (MainTabs.SelectedIndex)
+        {
+            case PosetiociTab: EditPosetilac(); break;
+            case AutoriTab: EditAutor(); break;
+            case KnjigeTab: EditKnjiga(); break;
+        }
+    }
+
+    private void Grid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is DataGrid grid && e.OriginalSource is DependencyObject source &&
+         ItemsControl.ContainerFromElement(grid, source) is DataGridRow)
+            EditSelected();
     }
 
     private static void Warn(Window owner, string message) =>
