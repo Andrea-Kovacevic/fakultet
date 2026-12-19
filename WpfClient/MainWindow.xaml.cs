@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using Core.Observer;
 
 namespace WpfClient;
 
@@ -23,6 +24,7 @@ public partial class MainWindow : Window
         AppController appController)
     {
         InitializeComponent();
+        DataContext = this;
 
         _posetilacController = posetilacController;
         _autorController = autorController;
@@ -30,11 +32,40 @@ public partial class MainWindow : Window
         _izdavacController = izdavacController;
         _appController = appController;
 
-        DataContext = this;
+        Width = SystemParameters.PrimaryScreenWidth * 0.75;
+        Height = SystemParameters.PrimaryScreenHeight * 0.75;
+
+        _posetilacController.Subscribe(new ActionObserver(RefreshPosetioci));
+        _autorController.Subscribe(new ActionObserver(RefreshAutori));
+        _knjigaController.Subscribe(new ActionObserver(RefreshKnjige));
+
+        RefreshPosetioci();
         RefreshAutori();
         RefreshKnjige();
 
         InitStatusBar();
+    }
+
+    private void New_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        switch (MainTabs.SelectedIndex)
+        {
+            case PosetiociTab: AddPosetilac(); break;
+            case AutoriTab: AddAutor(); break;
+            case KnjigeTab: AddKnjiga(); break;
+        }
+    }
+
+    private void Edit_Executed(object sender, ExecutedRoutedEventArgs e) => EditSelected();
+
+    private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        switch (MainTabs.SelectedIndex)
+        {
+            case PosetiociTab: DeletePosetilac(); break;
+            case AutoriTab: DeleteAutor(); break;
+            case KnjigeTab: DeleteKnjiga(); break;
+        }
     }
 
     private void EditSelected()

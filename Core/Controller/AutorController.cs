@@ -10,6 +10,9 @@ namespace Core.Controller;
     private readonly DataContext _ctx;
     public AutorController(DataContext ctx) => _ctx = ctx;
 
+    public void Subscribe(Core.Observer.IObserver observer) => _ctx.AutoriSubject.Subscribe(observer);
+    public void Unsubscribe(Core.Observer.IObserver observer) => _ctx.AutoriSubject.Unsubscribe(observer);
+
     public List<Autor> GetAll() => _ctx.Autori;
 
     public Autor? GetById(string brojLk) =>
