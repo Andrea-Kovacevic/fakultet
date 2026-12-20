@@ -63,4 +63,9 @@ public partial class MainWindow
         _clock.Stop();
         _appController.Save();
     }
+
+    private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        SearchBox.Focus();
+    }
 }

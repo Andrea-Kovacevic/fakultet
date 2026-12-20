@@ -13,6 +13,7 @@
         <CommandBinding Command="{x:Static cmd:AppCommands.Edit}" Executed="Edit_Executed"/>
         <CommandBinding Command="{x:Static cmd:AppCommands.Delete}" Executed="Delete_Executed"/>
         <CommandBinding Command="ApplicationCommands.Help" Executed="About_Executed"/>
+        <CommandBinding Command="ApplicationCommands.Find" Executed="Search_Executed"/>
     </Window.CommandBindings>
     <Window.InputBindings>
         <KeyBinding Key="Q" Modifiers="Ctrl" Command="ApplicationCommands.Close"/>
@@ -68,17 +69,28 @@
             </MenuItem>
         </Menu>
 
-        <ToolBar DockPanel.Dock="Top">
-            <Button Command="ApplicationCommands.New" ToolTip="Dodaj novi entitet (Ctrl+N)">
-                <TextBlock Style="{StaticResource Glyph}" Text="&#xE710;"/>
-            </Button>
-            <Button Command="{x:Static cmd:AppCommands.Edit}" ToolTip="Izmeni označeni entitet (Ctrl+E)">
-                <TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;"/>
-            </Button>
-            <Button Command="{x:Static cmd:AppCommands.Delete}" ToolTip="Obriši označeni entitet (Del)">
-                <TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;"/>
-            </Button>
-        </ToolBar>
+        <Grid DockPanel.Dock="Top">
+            <ToolBar>
+                <Button Command="ApplicationCommands.New" ToolTip="Dodaj novi entitet (Ctrl+N)">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE710;"/>
+                </Button>
+                <Button Command="{x:Static cmd:AppCommands.Edit}" ToolTip="Izmeni označeni entitet (Ctrl+E)">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;"/>
+                </Button>
+                <Button Command="{x:Static cmd:AppCommands.Delete}" ToolTip="Obriši označeni entitet (Del)">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;"/>
+                </Button>
+            </ToolBar>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
+                <TextBox x:Name="SearchBox" Width="200" Margin="0,0,4,0"
+                 ToolTip="Unesite kriterijum pretrage (Ctrl+F)"/>
+                <Button Command="ApplicationCommands.Find" ToolTip="Pretraži (Ctrl+F)"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE721;"/>
+                </Button>
+            </StackPanel>
+        </Grid>
 
         <!-- STATUS BAR -->
         <StatusBar DockPanel.Dock="Bottom">
