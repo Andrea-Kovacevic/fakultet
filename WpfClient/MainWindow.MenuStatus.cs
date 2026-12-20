@@ -51,11 +51,11 @@ public partial class MainWindow
 
     private void Close_Executed(object sender, ExecutedRoutedEventArgs e) => Close();
 
-    private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = PosetiociTab;
-    private void OpenAutori_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = AutoriTab;
-    private void OpenKnjige_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = KnjigeTab;
-
-    private void OpenIzdavaci_Click(object sender, RoutedEventArgs e) => new IzdavaciWindow(_izdavacController) { Owner = this }.Show();
+    private void OpenPosetioci_Executed(object sender, ExecutedRoutedEventArgs e) => MainTabs.SelectedIndex = PosetiociTab;
+    private void OpenKnjige_Executed(object sender, ExecutedRoutedEventArgs e) => MainTabs.SelectedIndex = KnjigeTab;
+    private void OpenAutori_Executed(object sender, ExecutedRoutedEventArgs e) => MainTabs.SelectedIndex = AutoriTab;
+    private void OpenIzdavaci_Executed(object sender, ExecutedRoutedEventArgs e) =>
+        new IzdavaciWindow(_izdavacController) { Owner = this }.Show();
 
     private void About_Executed(object sender, ExecutedRoutedEventArgs e) => new AboutWindow { Owner = this }.ShowDialog();
     private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)

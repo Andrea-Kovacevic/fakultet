@@ -14,6 +14,10 @@
         <CommandBinding Command="{x:Static cmd:AppCommands.Delete}" Executed="Delete_Executed"/>
         <CommandBinding Command="ApplicationCommands.Help" Executed="About_Executed"/>
         <CommandBinding Command="ApplicationCommands.Find" Executed="Search_Executed"/>
+        <CommandBinding Command="{x:Static cmd:AppCommands.OpenPosetioci}" Executed="OpenPosetioci_Executed"/>
+        <CommandBinding Command="{x:Static cmd:AppCommands.OpenKnjige}" Executed="OpenKnjige_Executed"/>
+        <CommandBinding Command="{x:Static cmd:AppCommands.OpenAutori}" Executed="OpenAutori_Executed"/>
+        <CommandBinding Command="{x:Static cmd:AppCommands.OpenIzdavaci}" Executed="OpenIzdavaci_Executed"/>
     </Window.CommandBindings>
     <Window.InputBindings>
         <KeyBinding Key="Q" Modifiers="Ctrl" Command="ApplicationCommands.Close"/>
@@ -36,10 +40,26 @@
                     <MenuItem.Icon>
                         <TextBlock Style="{StaticResource Glyph}" Text="&#xE838;"/>
                     </MenuItem.Icon>
-                    <MenuItem Header="_Posetioci" Click="OpenPosetioci_Click"/>
-                    <MenuItem Header="_Knjige" Click="OpenKnjige_Click"/>
-                    <MenuItem Header="_Autori" Click="OpenAutori_Click"/>
-                    <MenuItem Header="_Izdavači" Click="OpenIzdavaci_Click"/>
+                    <MenuItem Header="_Posetioci" Command="{x:Static cmd:AppCommands.OpenPosetioci}">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE77B;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Knjige" Command="{x:Static cmd:AppCommands.OpenKnjige}">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE8F1;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Autori" Command="{x:Static cmd:AppCommands.OpenAutori}">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE716;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Izdavači" Command="{x:Static cmd:AppCommands.OpenIzdavaci}">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE80F;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
                 <Separator/>
                 <MenuItem Header="_Close" Command="ApplicationCommands.Close" InputGestureText="Ctrl+Q">
