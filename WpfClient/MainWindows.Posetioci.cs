@@ -16,9 +16,11 @@ public partial class MainWindow
             Posetioci.Add(new PosetilacDTO(p));
     }
 
-    private void AddPosetilac() =>
+    private void AddPosetilac()
+    {
         new PosetiociWindow(_posetilacController) { Owner = this }.ShowDialog();
-
+        RefreshPosetioci();
+    }
 
     private void EditPosetilac()
     {
@@ -26,7 +28,7 @@ public partial class MainWindow
         var model = _posetilacController.GetById(SelectedPosetilac.BrojClanskeKarte);
         if (model == null) return;
         new PosetiociWindow(_posetilacController, new PosetilacDTO(model)) { Owner = this }.ShowDialog();
-
+        RefreshPosetioci();
     }
 
     private void DeletePosetilac()
@@ -35,5 +37,6 @@ public partial class MainWindow
         if (!Confirm(this, "Da li ste sigurni da želite da obrišete posetioca?", "Brisanje posetioca")) return;
         if (!_posetilacController.Delete(SelectedPosetilac.BrojClanskeKarte))
             Error(this, "Brisanje posetioca nije uspelo.");
+        RefreshPosetioci();
     }
 }

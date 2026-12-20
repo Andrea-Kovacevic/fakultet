@@ -1,0 +1,14 @@
+﻿<Window x:Class="WpfClient.Views.IzdavaciWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izdavači" Width="600" Height="400" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DataGrid ItemsSource="{Binding Izdavaci}" AutoGenerateColumns="False" IsReadOnly="True"
+              CanUserAddRows="False" SelectionMode="Single" Margin="10" AlternatingRowBackground="#F0F0F0">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra, Mode=OneWay}" Width="*"/>
+            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv, Mode=OneWay}" Width="2*"/>
+            <DataGridTextColumn Header="Šef izdavača" Binding="{Binding SefNaziv, Mode=OneWay}" Width="2*"/>
+            <DataGridTextColumn Header="Broj knjiga" Binding="{Binding BrojKnjiga, Mode=OneWay}" Width="*"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</Window>

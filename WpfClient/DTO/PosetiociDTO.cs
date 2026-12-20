@@ -42,7 +42,6 @@ public class PosetilacDTO : DtoBase
     public string Email { get => _email; set => SetField(ref _email, value); }
     public StatusClanstva Status { get => _status; set => SetField(ref _status, value); }
 
-    // numericka polja se u formi drze kao tekst (da bi se neispravan unos mogao validirati)
     public string GodinaClanstvaText { get => _godina; set => SetField(ref _godina, value); }
     public int GodinaClanstva => int.TryParse(_godina?.Trim(), out int g) ? g : 0;
 
@@ -53,7 +52,7 @@ public class PosetilacDTO : DtoBase
 
     public string AdresaPrikaz => ToAdresa().ToString();
 
-    // samo za prikaz (tab "Kupljene" / "Zelje")
+
     public double ProsecnaOcena { get; }
     public decimal Potroseno { get; }
     public List<KupovinaDTO> Kupovine { get; } = new();
