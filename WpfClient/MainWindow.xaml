@@ -23,17 +23,17 @@
             <MenuItem Header="_File">
                 <MenuItem Header="_New" Command="ApplicationCommands.New">
                     <MenuItem.Icon>
-                        <TextBlock Text="&#xE710;"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE710;"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="_Save" Command="ApplicationCommands.Save">
                     <MenuItem.Icon>
-                        <TextBlock Text="&#xE74E;"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE74E;"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Header="_Open">
                     <MenuItem.Icon>
-                        <TextBlock Text="&#xE838;"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE838;"/>
                     </MenuItem.Icon>
                     <MenuItem Header="_Posetioci" Click="OpenPosetioci_Click"/>
                     <MenuItem Header="_Knjige" Click="OpenKnjige_Click"/>
@@ -43,26 +43,26 @@
                 <Separator/>
                 <MenuItem Header="_Close" Command="ApplicationCommands.Close" InputGestureText="Ctrl+Q">
                     <MenuItem.Icon>
-                        <TextBlock Text="&#xE711;"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE711;"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="_Edit">
-                <MenuItem Header="_Edit">
+                <MenuItem Header="_Edit" Command="{x:Static cmd:AppCommands.Edit}">
                     <MenuItem.Icon>
-                        <TextBlock Text="&#xE70F;"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Delete">
+                <MenuItem Header="_Delete" Command="{x:Static cmd:AppCommands.Delete}">
                     <MenuItem.Icon>
-                        <TextBlock Text="&#xE74D;"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="_Help">
                 <MenuItem Header="_About" Command="ApplicationCommands.Help">
                     <MenuItem.Icon>
-                        <TextBlock Text="&#xE946;"/>
+                        <TextBlock Style="{StaticResource Glyph}" Text="&#xE946;"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>

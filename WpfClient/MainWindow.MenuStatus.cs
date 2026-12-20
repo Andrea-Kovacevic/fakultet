@@ -2,7 +2,7 @@
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-
+using WpfClient.Views;
 
 namespace WpfClient;
 
@@ -11,10 +11,11 @@ public partial class MainWindow
     private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(1) };
 
 
+
     private void InitStatusBar()
     {
         MainTabs.SelectionChanged += MainTabs_SelectionChanged;
-        Loaded += (_, _) => UpdateStatusText(); 
+        Loaded += (_, _) => UpdateStatusText();   
         _clock.Tick += (_, _) => UpdateClock();
         _clock.Start();
         UpdateClock();
@@ -27,15 +28,18 @@ public partial class MainWindow
         UpdateStatusText();
     }
 
+
     private void UpdateStatusText()
     {
-        StatusText.Text = $"Sajam knjiga";
+        string tab = MainTabs.SelectedItem is TabItem item
+            ? item.Header?.ToString() ?? ""
+            : MainTabs.SelectedIndex switch { AutoriTab => "Autori", KnjigeTab => "Knjige", _ => "Posetioci" };
+        StatusText.Text = $"Sajam knjiga - {tab}";
     }
 
-    private void UpdateClock()
-    {
+    private void UpdateClock() =>
         DateTimeText.Text = DateTime.Now.ToString("HH:mm dd.MM.yyyy.");
-    }
+
 
 
     private void Save_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -47,14 +51,13 @@ public partial class MainWindow
 
     private void Close_Executed(object sender, ExecutedRoutedEventArgs e) => Close();
 
-    private void OpenPosetioci_Click(object sender, RoutedEventArgs e) { }
-    private void OpenAutori_Click(object sender, RoutedEventArgs e) { }
-    private void OpenKnjige_Click(object sender, RoutedEventArgs e) { }
+    private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = PosetiociTab;
+    private void OpenAutori_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = AutoriTab;
+    private void OpenKnjige_Click(object sender, RoutedEventArgs e) => MainTabs.SelectedIndex = KnjigeTab;
 
-    private void OpenIzdavaci_Click(object sender, RoutedEventArgs e) { }
+    private void OpenIzdavaci_Click(object sender, RoutedEventArgs e) => new IzdavaciWindow(_izdavacController) { Owner = this }.Show();
 
-    private void About_Executed(object sender, ExecutedRoutedEventArgs e) { }
-
+    private void About_Executed(object sender, ExecutedRoutedEventArgs e) => new AboutWindow { Owner = this }.ShowDialog();
     private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
         _clock.Stop();
