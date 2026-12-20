@@ -21,7 +21,7 @@
 
                 <TextBlock Text="Andrea Kovačević (RA61/2024)" FontWeight="SemiBold"/>
                 <TextBlock TextWrapping="Wrap" Margin="0,2,0,0"
-                           Text="Ovdee"/>
+                           Text="Student treće godine Fakulteta tehničkih nauka, odsjek Računarstvo i automatika."/>
             </StackPanel>
         </ScrollViewer>
     </DockPanel>
